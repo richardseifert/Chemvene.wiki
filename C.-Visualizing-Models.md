@@ -84,10 +84,25 @@ In addition to the `cmap` and `levels` arguments, there are a number of argument
 * `yaxis='z/r'` - Y-axis is Z/R, unitless.
 * `yaxis='zone'` - Y-axis is height zone. Proxy for Z/R, useful for diagnostics.
 
+> Here's an example plotting integrated UV flux in erg/s/cm^2 with `yaxis='z/r'`:
+> ```
+> ax = cmod.profile_quant('uv_interg',cmap='Spectral_r',yaxis='z/r',levels=35,vmin=1e-22,vmax=1e2,nticks=7)
+> ax.set_title('F$_{UV}$ (erg s$^{-1}$ cm$^{-2}$)')
+> ```
+> [[images/uv_interg.png]]
+
+
 ### Diagnostic Options
 
 * `yaxis='zone'`
 * `plot_grid=True`
+
+> Here's an example plotting density. 
+> ```
+> ax = cmod.profile_quant('uv_interg',cmap='Spectral_r',yaxis='z/r',levels=35,vmin=1e-22,vmax=1e2,nticks=7)
+> ax.set_title('F$_{UV}$ (erg s$^{-1}$ cm$^{-2}$)')
+> ```
+> [[images/rho.png]]
 
 
 
