@@ -71,9 +71,9 @@ In addition to the `cmap` and `levels` arguments, there are a number of argument
 > Here's an example using `log=False` to plot gas temperature on a linear scale.
 > ```
 > ax = cmod.profile_quant('Tgas',log=False,
->                          cmap='inferno',levels=12,
->                          vmin=10,vmax=110,nticks=11)
-> ax.set_title('T$_{dust}$ (K)')
+>                         cmap='YlOrRd_r',levels=19,
+>                         vmin=10,vmax=100,nticks=10)
+> ax.set_title('T$_{gas}$ (K)')
 > ```
 > [[images/Tgas_lin.png]]
 
@@ -86,7 +86,9 @@ In addition to the `cmap` and `levels` arguments, there are a number of argument
 
 > Here's an example plotting integrated UV flux in erg/s/cm^2 with `yaxis='z/r'`:
 > ```
-> ax = cmod.profile_quant('uv_interg',cmap='Spectral_r',yaxis='z/r',levels=35,vmin=1e-22,vmax=1e2,nticks=7)
+> ax = cmod.profile_quant('uv_interg',cmap='Spectral_r',
+>                         yaxis='z/r',levels=35,
+>                         vmin=1e-22,vmax=1e2,nticks=7)
 > ax.set_title('F$_{UV}$ (erg s$^{-1}$ cm$^{-2}$)')
 > ```
 > [[images/uv_interg.png]]
@@ -99,8 +101,17 @@ In addition to the `cmap` and `levels` arguments, there are a number of argument
 
 > Here's an example plotting density. 
 > ```
-> ax = cmod.profile_quant('uv_interg',cmap='Spectral_r',yaxis='z/r',levels=35,vmin=1e-22,vmax=1e2,nticks=7)
-> ax.set_title('F$_{UV}$ (erg s$^{-1}$ cm$^{-2}$)')
+> fig,axs = plt.subplots(1,2,figsize=(11,5))
+> cmod.profile_quant('rho',ax=axs[0],cmap='Greens',
+>                    plot_grid=True,cbar=False,
+>                    vmin=1e-18,vmax=1e-12,nticks=7)
+> cmod.profile_quant('rho',ax=axs[1],cmap='Greens',
+>                    plot_grid=True,yaxis='zone',
+>                    vmin=1e-18,vmax=1e-12,nticks=7)
+> axs[0].set_xticks([10,20,30,40])
+> axs[1].set_yticks(list(range(1,22,2)))
+> axs[0].set_title('$\\rho$ (g cm$^{-3}$)')
+> axs[1].set_title('$\\rho$ (g cm$^{-3}$)')
 > ```
 > [[images/rho.png]]
 
