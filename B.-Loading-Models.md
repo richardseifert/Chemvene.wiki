@@ -80,3 +80,8 @@ Here's what that outputs for the test model included in this repository:
 If all the values in `inp_paths` are `None`, double check that the base chemical code directory is a valid path and that it contains the radiation field files you expect. You can set the global base directory with `chemvene.set_base_directory('path/to/myChemCode/')` or provide a valid path when instantiating (e.g. `cmod = chem_mod('path/to/myMod',base_dir='path/to/myChemCode/')`).
 
 ### Loading Reaction Rates
+
+There are a few convenience methods for visualizing reaction rates which are described in the next section. For these methods, reaction rates don't need to be explicitly loaded beforehand. However, if you want to handle disk-wide rates for specific reactions, you'll have to load the rates using the `load_reac` method. Note that reaction rates can only be loaded for species whose reactions were tracked during chemical code execution. To see if your chemical model has reaction rates tracked, look in the directory `path/to/myModel/e1/rates/`.
+
+`load_reac(strmol,reacs,[times=None,radii=None,zones=None])` loads rates for reactions involving `strmol` that have reaction IDs in `reacs`. To cut down on load times, you can also provide `times`, `radii`, and `zones`. Reaction rates are stored in files by radius, so providing specific radii to load rates for is the best way to speed up loading.
+
