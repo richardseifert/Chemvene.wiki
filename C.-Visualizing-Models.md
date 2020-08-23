@@ -13,8 +13,9 @@ cmod = chem_mod(__path__[0]+'/test_files/test_model', base_dir = __path__[0]+'/t
 `profile_quant` can be used to make quick visualizations of model quantities, and has a lot of optional arguments to make presentable visualizations. Depending on the quantity you're displaying, up to 2 arguments are required: (1) the quantity and (2) the time step.
 
 * **Abundances** (e.g. H3+)
-> Abundances are computed at each time step, so when plotting abundance profiles, a time must be provided. Chemvene will display abundances for the time step closest to the requested time. Also, a shortcut for plotting _number density_ (cm^-3) of a species instead of its abundance (per H atom), you can add a 'n' before the species name.
->
+
+Abundances are computed at each time step, so when plotting abundance profiles, a time must be provided. Chemvene will display abundances for the time step closest to the requested time. Also, a shortcut for plotting _number density_ (cm^-3) of a species instead of its abundance (per H atom), you can add a 'n' before the species name.
+
 > Here's an example to quickly display the H3+ abundance from the test model near a disk age of 0.5 Myr:
 > ```
 > cmod.profile_quant('H3+',time=5e5) 
@@ -22,8 +23,9 @@ cmod = chem_mod(__path__[0]+'/test_files/test_model', base_dir = __path__[0]+'/t
 > [[images/h3p_abund.png]]
 
 * **Physical Quantities** (e.g. Tdust)
-> The physical model is static, so a time is not required when plotting physical quantities.
->
+
+The physical model is static, so a time is not required when plotting physical quantities.
+
 > Here's an example plotting Tdust. The `cmap` argument can be used to specify a colormap!
 > ```
 > cmod.profile_quant('Tdust',cmap='inferno') 
@@ -31,8 +33,9 @@ cmod = chem_mod(__path__[0]+'/test_files/test_model', base_dir = __path__[0]+'/t
 > [[images/Tdust.png]]
 
 * **Radiation Fields** (e.g. integrated xrays)
-> Radiation models are also static and don't require a time to be specified when plotting. However, radiation fields store a spectrum at each disk location, so a wavelength/energy value or other option must be specified when plotting radiation fields. 
->
+
+Radiation models are also static and don't require a time to be specified when plotting. However, radiation fields store a spectrum at each disk location, so a wavelength/energy value or other option must be specified when plotting radiation fields. 
+
 > Here's an example plotting the integrated xray photon flux (`intphot`) for the test model. Another option is integrated energy flux `interg`, or a wavelength/energy value can be specified instead. In this example, the `levels` argument specifies how many contour levels to use!
 > ```
 > cmod.profile_quant('xray_intphot',cmap='Spectral_r',levels=100)
