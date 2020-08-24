@@ -8,6 +8,12 @@ Below is an overview of how to produce model visualizations with Chemvene. Examp
 from chemvene import chem_mod, __path__ 
 cmod = chem_mod(__path__[0]+'/test_files/test_model', base_dir = __path__[0]+'/test_files/')
 ```
+
+* [Overview](#2-d-visualizations-with-profile_quant)
+* [Adding Annotations](#annotating-profiles)
+* [Customizing Colorbar](#colorbar-options)
+* [Changing Axes](#y-axis-options)
+
 # 2-D Visualizations with `profile_quant`
 
 `profile_quant` can be used to make quick visualizations of model quantities, and has a lot of optional arguments to make presentable visualizations. Depending on the quantity you're displaying, up to 2 arguments are required: (1) the quantity and (2) the time step.
@@ -42,7 +48,9 @@ Radiation models are also static and don't require a time to be specified when p
 > ```
 > [[images/xray_intphot.png]]
 
-## Making Plots Prettier!
+## Annotating Profiles
+[\[Top\]](#2-d-visualizations-with-profile_quant)
+
 The `profile_quant` method returns the matplotlib axes object that can be used to set a title, change axes labels, etc.
 
 > Here's an example plotting atomic H density, with a title.
@@ -53,6 +61,8 @@ The `profile_quant` method returns the matplotlib axes object that can be used t
 > [[images/h_dens.png]]
 
 ### Colorbar Options
+[\[Top\]](#2-d-visualizations-with-profile_quant)
+
 In addition to the `cmap` and `levels` arguments, there are a number of arguments that can be passed to `profile_quant` to customize the contour map and colorbar:
 
 * `cmap` - Default `viridis`. Colormap to use. See a full list of matplotlib colormaps [here!](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html)
@@ -82,6 +92,8 @@ In addition to the `cmap` and `levels` arguments, there are a number of argument
 
 
 ### Y-Axis Options
+[\[Top\]](#2-d-visualizations-with-profile_quant)
+
 
 * `yaxis='z'` - Y-axis is Z, in AU.
 * `yaxis='z/r'` - Y-axis is Z/R, unitless.
@@ -98,6 +110,8 @@ In addition to the `cmap` and `levels` arguments, there are a number of argument
 
 
 ### Diagnostic Options
+[\[Top\]](#2-d-visualizations-with-profile_quant)
+
 
 * `yaxis='zone'`
 * `plot_grid=True`
