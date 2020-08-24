@@ -27,7 +27,7 @@ Model quantities are split into 4 categories:
 * _**Reaction Rates**_ - in per s at each location in the disk and at each time step.
 * _**Radiation Fields**_ - phot/s/cm^2 spectrum at each location in the disk for various input fields (e.g. uv, xray)
 
-Besides the physical model, model quantities are loaded dynamically when they are needed, and **_do not require explicit loading by the user_**. However, there are methods for explicitly loading model quantities and they are explained below.
+Model quantities are loaded dynamically when they are needed, and **_do not require explicit loading by the user_**. However, there are methods for explicitly loading model quantities and they are explained below.
 
 ### Loading Physical Model
 
@@ -53,7 +53,7 @@ Example: If I wanted to load H3+ abundance from the 5e5 yr time step, I could do
 ```
 cmod.grab_mol('H3+',times=5e5)
 ```
-> * If I've loaded H3+ in the past, Chemvene will find ``limefg_H3+/`` and load abundances from the file corresponding to the time step closest to 5e5 years.
+> * If I've loaded H3+ in a previous session, Chemvene will find ``limefg_H3+/`` and load abundances from the file corresponding to the time step closest to 5e5 years.
 > * If this is the first time loading H3+, Chemvene will read from ``*.rout`` files and store abundances in ``limefg_H3+/`` for later.
 > * If I'm crazy and somehow am loading H3+ for the second time in the same session, Chemvene will do nothing, because I already have what I want.
 > > Either way, after this method call I will have access to H3+ abundances for the time step closest to 5e5 yr.
@@ -77,7 +77,7 @@ Here's what that outputs for the test model included in this repository:
 ```
 ``inp_paths`` is a dictionary of paths to input files stored in the base chemical code directory. Besides the species list (`spec`) and reaction network (`reac`), all the keys with values that aren't `None` are viable radiation fields that can be loaded with `load_field` (e.g. `load_vield('uv')`).
 
-If all the values in `inp_paths` are `None`, double check that the base chemical code directory is a valid path and that it contains the radiation field files you expect. You can set the global base directory with `chemvene.set_base_directory('path/to/myChemCode/')` or provide a valid path when instantiating (e.g. `cmod = chem_mod('path/to/myMod',base_dir='path/to/myChemCode/')`).
+If all the values in `inp_paths` are `None`, double check that the base chemical code directory is a valid path and that it contains the radiation field files you expect. You can set the global base directory with `chemvene.set_base_directory('path/to/myChemCode/')` or provide a valid path when instantiating (e.g. `cmod = chem_mod('path/to/myModel',base_dir='path/to/myChemCode/')`).
 
 ### Loading Reaction Rates
 
