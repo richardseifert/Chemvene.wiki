@@ -27,7 +27,7 @@ Model quantities are split into 4 categories:
 * _**Reaction Rates**_ - in per s at each location in the disk and at each time step.
 * _**Radiation Fields**_ - phot/s/cm^2 spectrum at each location in the disk for various input fields (e.g. uv, xray)
 
-Model quantities are loaded dynamically when they are needed, and **_do not require explicit loading by the user_**. However, there are methods for explicitly loading model quantities and they are explained below.
+Model quantities are loaded dynamically when they are needed, and in most cases **_do not require explicit loading by the user_**. However, there are methods for explicitly loading model quantities and they are explained below.
 
 ### Loading Physical Model
 
