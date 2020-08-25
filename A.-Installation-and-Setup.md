@@ -21,7 +21,7 @@ pip install [--user] .
 To take full advantage of Chemvene, the path to your version of the chemical code should be provided using the `set_base_dir` function.
 The base directory only needs to be set once, and Chemvene will look in this directory to find reaction networks and radiation models.
 
-To set the base directory, start a Python shell or type the following in a python script and run.
+To set the base directory, start a Python shell or type the following in a Python script and run.
 ```
 import chemvene
 chemvene.set_base_dir('path/to/myMasterChem/')
