@@ -20,6 +20,11 @@ cmod = chem_mod(__path__[0]+'/test_files/test_model', base_dir = __path__[0]+'/t
 
 ## Loading Model Quantities
 
+For most applications of Chemvene, _the user does not need to worry about explicitly loading quantities_ you want to visualize/manipulate; **Chemvene will dynamically load quantities as they are needed**. But if you want to know more about how Chemvene handles model data or need to troubleshoot, below is a brief overview of Chemvene's methods for reading and storing chemical model quantities!
+
+***
+
+
 Model quantities are split into 4 categories:
 
 * _**Physical Quantities**_ - Define the shape of the model (R,Z grid points) as well as physical attributes of the disk at each location (e.g. density and temperature)
@@ -49,10 +54,10 @@ There are three methods for explicitly loading abundances for a given species (`
 
 * ``grab_mol(strmol,times=None,*args,**kwargs)`` - This method will call ``load_mol`` if abundances are not already loaded for the requested species. If abundances have already been loaded, this method does nothing. `grab_mol` is mainly used internally to ensure that abundances are loaded when they are needed without wasting time to reload them when they're already there.
 
-Example: If I wanted to load H3+ abundance from the 5e5 yr time step, I could do this:
-```
-cmod.grab_mol('H3+',times=5e5)
-```
+> Example: If I wanted to load H3+ abundance from the 5e5 yr time step, I could do this:
+> ```
+> cmod.grab_mol('H3+',times=5e5)
+> ```
 > * If I've loaded H3+ in a previous session, Chemvene will find ``limefg_H3+/`` and load abundances from the file corresponding to the time step closest to 5e5 years.
 > * If this is the first time loading H3+, Chemvene will read from ``*.rout`` files and store abundances in ``limefg_H3+/`` for later.
 > * If I'm crazy and somehow am loading H3+ for the second time in the same session, Chemvene will do nothing, because I already have what I want.
