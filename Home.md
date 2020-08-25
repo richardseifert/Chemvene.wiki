@@ -6,7 +6,7 @@ Included in this wiki are:
 
 * [An Overview on Loading Models](https://github.com/richardseifert/Chemvene/wiki/B.-Loading-Models)
 
-* [An Overview on Visualizing Models](https://github.com/richardseifert/Chemvene/wiki/C.-Visualizing-Models)
+* [An Overview on Making Model Visualizations](https://github.com/richardseifert/Chemvene/wiki/C.-Model-Visualizations)
 
 * An Overview on Manipulating Models -- Coming Soon!
 
