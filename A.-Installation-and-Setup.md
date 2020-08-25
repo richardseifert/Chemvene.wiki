@@ -1,17 +1,11 @@
 ## Installation
 
-Chemvene can be installed with pip, conda, or by cloning this repository.
+Chemvene can be installed with pip, or by cloning this repository.
 
 ### 1. Installation with pip
 
 ```
 pip install [--user] Chemvene
-```
-
-### 2. Installation with conda
-
-```
-conda install Chemvene
 ```
 
 ### 3. Local install
